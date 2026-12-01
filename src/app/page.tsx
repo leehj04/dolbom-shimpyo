@@ -10,5 +10,5 @@ export default async function RootPage() {
   if (!user) redirect('/signup')
 
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
-  redirect(profile?.role === 'caregiver' ? '/caregiver' : '/guardian')
+  redirect(profile?.role === 'admin' ? '/admin' : profile?.role === 'caregiver' ? '/caregiver' : '/guardian')
 }

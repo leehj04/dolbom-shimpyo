@@ -54,37 +54,22 @@ export default function CaregiverRequestsPage() {
   async function respond(req: CareRequest, accept: boolean) {
     setActingId(req.id)
     setError(null)
-    const {
-      data: { user },
-    } = await supabase.auth.getUser()
-    if (!user) {
-      setActingId(null)
-      return
-    }
+    // 상태 변경과 돌봄카드 접근권한 발급은 DB 함수가 한 번에 처리합니다.
+    const { error: rpcError } = await supabase.rpc('respond_to_request', {
+      p_request_id: req.id,
+      p_accept: accept,
+    })
+    if (rpcError) setError(rpcError.message)
+    await load()
+    setActingId(null)
+  }
 
-    const { error: updateError } = await supabase
-      .from('care_requests')
-      .update({ status: accept ? 'matched' : 'cancelled' })
-      .eq('id', req.id)
-
-    if (updateError) {
-      setError(updateError.message)
-      setActingId(null)
-      return
-    }
-
-    if (accept) {
-      const start = new Date(req.start_at)
-      const end = new Date(start.getTime() + req.duration_hours * 60 * 60 * 1000)
-      await supabase.from('care_card_access_logs').insert({
-        elder_id: req.elder_id,
-        caregiver_id: user.id,
-        care_request_id: req.id,
-        access_granted_at: start.toISOString(),
-        access_expires_at: end.toISOString(),
-      })
-    }
-
+  async function complete(req: CareRequest) {
+    if (!window.confirm('돌봄을 마치셨나요? 완료 처리하면 돌봄 프로필 카드 열람이 종료돼요.')) return
+    setActingId(req.id)
+    setError(null)
+    const { error: rpcError } = await supabase.rpc('complete_request', { p_request_id: req.id })
+    if (rpcError) setError(rpcError.message)
     await load()
     setActingId(null)
   }
@@ -158,15 +143,28 @@ export default function CaregiverRequestsPage() {
                     </button>
                   </div>
                 ) : req.status === 'matched' ? (
-                  <Link
-                    href={`/caregiver/requests/${req.id}/care-card`}
-                    className="mt-3 block rounded-xl bg-neutral-900 py-2.5 text-center text-sm font-semibold text-white"
-                  >
-                    돌봄 프로필 카드 보기
-                  </Link>
+                  <div className="mt-3 flex flex-col gap-2">
+                    <Link
+                      href={`/caregiver/requests/${req.id}/care-card`}
+                      className="block rounded-xl bg-neutral-900 py-2.5 text-center text-sm font-semibold text-white"
+                    >
+                      돌봄 프로필 카드 보기
+                    </Link>
+                    {start.getTime() <= Date.now() && (
+                      <button
+                        onClick={() => complete(req)}
+                        disabled={actingId === req.id}
+                        className="rounded-xl border border-neutral-200 py-2.5 text-sm text-neutral-600 disabled:opacity-50"
+                      >
+                        돌봄 완료
+                      </button>
+                    )}
+                  </div>
+                ) : req.status === 'completed' ? (
+                  <p className="mt-3 text-xs text-emerald-700">돌봄 완료</p>
                 ) : (
                   <p className="mt-3 text-xs text-neutral-400">
-                    {req.status === 'cancelled' ? '거절/취소됨' : req.status}
+                    {req.status === 'cancelled' ? '거절/취소됨' : '진행 중'}
                   </p>
                 )}
               </div>

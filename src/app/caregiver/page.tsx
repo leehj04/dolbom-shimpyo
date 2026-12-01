@@ -22,6 +22,15 @@ export default async function CaregiverHome() {
     .eq('caregiver_id', user.id)
     .eq('status', 'matching')
 
+  const { data: upcoming } = await supabase
+    .from('care_requests')
+    .select('id, start_at, duration_hours, elder_snapshot')
+    .eq('caregiver_id', user.id)
+    .eq('status', 'matched')
+    .gte('start_at', new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString())
+    .order('start_at', { ascending: true })
+    .limit(3)
+
   return (
     <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
       <p className="text-xs tracking-wide text-neutral-400">요양보호사 홈</p>
@@ -33,6 +42,32 @@ export default async function CaregiverHome() {
       {caregiver?.status === 'pending' && (
         <div className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-800">
           시범사업 참여 승인 대기 중입니다. 승인 전에는 돌봄 요청을 받을 수 없어요.
+        </div>
+      )}
+
+      {upcoming && upcoming.length > 0 && (
+        <div className="mt-6">
+          <p className="mb-2 text-sm font-semibold text-neutral-700">다가오는 돌봄</p>
+          <div className="flex flex-col gap-2">
+            {upcoming.map((u) => {
+              const d = new Date(u.start_at)
+              const snap = u.elder_snapshot as { name?: string } | null
+              return (
+                <Link
+                  key={u.id}
+                  href={`/caregiver/requests/${u.id}/care-card`}
+                  className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4"
+                >
+                  <p className="text-sm font-semibold">{snap?.name ?? '어르신'}</p>
+                  <p className="mt-0.5 text-xs text-neutral-600">
+                    {d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })}{' '}
+                    {d.getHours()}:00–{d.getHours() + u.duration_hours}:00
+                  </p>
+                  <p className="mt-1 text-xs text-emerald-800">돌봄 프로필 카드 보기</p>
+                </Link>
+              )
+            })}
+          </div>
         </div>
       )}
 
@@ -59,9 +94,13 @@ export default async function CaregiverHome() {
           <p className="text-sm font-semibold">가용 시간 등록</p>
           <p className="mt-0.5 text-xs text-neutral-400">돌봄 요청을 받을 시간대를 열어두세요</p>
         </Link>
+
+        <Link href="/caregiver/settlements" className="rounded-2xl border border-neutral-200 bg-white p-4">
+          <p className="text-sm font-semibold">정산 내역</p>
+          <p className="mt-0.5 text-xs text-neutral-400">완료한 돌봄과 정산 예정 금액</p>
+        </Link>
       </div>
 
-      <p className="mt-8 text-sm text-neutral-400">다음으로 정산 내역 화면이 이어집니다.</p>
     </main>
   )
 }

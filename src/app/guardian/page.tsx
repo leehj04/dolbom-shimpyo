@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import UpcomingRequests from './UpcomingRequests'
 
 export default async function GuardianHome() {
   const supabase = await createClient()
@@ -10,6 +11,7 @@ export default async function GuardianHome() {
   if (!user) redirect('/login')
 
   const { data: profile } = await supabase.from('profiles').select('name').eq('id', user.id).single()
+  const { data: gp } = await supabase.from('guardian_profiles').select('points').eq('profile_id', user.id).single()
 
   const { data: elders } = await supabase
     .from('elders')
@@ -21,6 +23,8 @@ export default async function GuardianHome() {
     <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
       <p className="text-xs tracking-wide text-neutral-400">보호자 홈</p>
       <h1 className="mt-1 text-xl font-semibold">{profile?.name ?? ''} 님, 안녕하세요</h1>
+
+      <UpcomingRequests />
 
       <div className="mt-6">
         <div className="mb-3 flex items-center justify-between">
@@ -77,19 +81,36 @@ export default async function GuardianHome() {
         )}
       </div>
 
-      <div className="mt-8">
+      <div className="mt-8 flex flex-col gap-3">
+        <Link
+          href="/guardian/self-check"
+          className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-4"
+        >
+          <div>
+            <p className="text-sm font-semibold">돌봄 부담 점검</p>
+            <p className="mt-0.5 text-xs text-neutral-400">한 달에 한 번, 12문항 · 완료하면 10포인트</p>
+          </div>
+        </Link>
+        <Link
+          href="/guardian/health"
+          className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-4"
+        >
+          <div>
+            <p className="text-sm font-semibold">내 건강 · 포인트</p>
+            <p className="mt-0.5 text-xs text-neutral-400">부담 점수 변화와 적립 내역</p>
+          </div>
+          <span className="text-sm font-semibold">{(gp?.points ?? 0).toLocaleString()}점</span>
+        </Link>
         <Link
           href="/guardian/education"
           className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-4"
         >
           <div>
             <p className="text-sm font-semibold">자가돌봄 교육</p>
-            <p className="mt-0.5 text-xs text-neutral-400">완료하면 포인트를 받을 수 있어요</p>
+            <p className="mt-0.5 text-xs text-neutral-400">준비 중이에요</p>
           </div>
         </Link>
       </div>
-
-      <p className="mt-6 text-sm text-neutral-400">다음으로 건강 체크(ZBI-12) 화면이 이어집니다.</p>
     </main>
   )
 }

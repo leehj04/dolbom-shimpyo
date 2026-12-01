@@ -29,7 +29,8 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser()
 
   const path = request.nextUrl.pathname
-  const isProtected = path.startsWith('/guardian') || path.startsWith('/caregiver')
+  const isProtected =
+    path.startsWith('/guardian') || path.startsWith('/caregiver') || path.startsWith('/admin')
 
   if (isProtected) {
     if (!user) {
@@ -41,11 +42,15 @@ export async function middleware(request: NextRequest) {
       .eq('id', user.id)
       .single()
 
+    const home = profile?.role === 'admin' ? '/admin' : profile?.role === 'caregiver' ? '/caregiver' : '/guardian'
     if (path.startsWith('/guardian') && profile?.role !== 'guardian') {
-      return NextResponse.redirect(new URL('/caregiver', request.url))
+      return NextResponse.redirect(new URL(home, request.url))
     }
     if (path.startsWith('/caregiver') && profile?.role !== 'caregiver') {
-      return NextResponse.redirect(new URL('/guardian', request.url))
+      return NextResponse.redirect(new URL(home, request.url))
+    }
+    if (path.startsWith('/admin') && profile?.role !== 'admin') {
+      return NextResponse.redirect(new URL(home, request.url))
     }
   }
 
@@ -53,5 +58,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/guardian/:path*', '/caregiver/:path*'],
+  matcher: ['/guardian/:path*', '/caregiver/:path*', '/admin/:path*'],
 }

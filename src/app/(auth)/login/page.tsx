@@ -41,7 +41,7 @@ function LoginPageInner() {
       .eq('id', data.user.id)
       .single()
 
-    router.push(profile?.role === 'caregiver' ? '/caregiver' : '/guardian')
+    router.push(profile?.role === 'admin' ? '/admin' : profile?.role === 'caregiver' ? '/caregiver' : '/guardian')
   }
 
   return (
