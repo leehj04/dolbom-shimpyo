@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import LevelGuide from '@/components/LevelGuide'
 import {
   ADL_ITEMS,
   ADL_OPTIONS,
@@ -169,9 +170,7 @@ export default function NewElderPage() {
           <Row label="거동" value={`${result.mobilityScore}점`} />
           <div className="my-3 h-px bg-neutral-100" />
           <Row label="합계" value={`${result.totalScore} / 26점`} bold />
-          <p className="mt-2 text-xs text-neutral-400">
-            1단계 0–7점 20,000원 · 2단계 8–15점 25,000원 · 3단계 16점 이상 30,000원
-          </p>
+          <LevelGuide showPrice className="mt-2" />
         </div>
 
         <div className="mt-4 rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800">

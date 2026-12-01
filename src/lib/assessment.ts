@@ -2,6 +2,13 @@
 // 총점 0~7점 → 1단계(경도), 8~15점 → 2단계(중등도), 16점 이상 → 3단계(중증)
 // 단가: 1단계 20,000원 · 2단계 25,000원 · 3단계 30,000원
 
+// 돌봄 난이도 단계 정의 (화면 안내 문구의 단일 출처. 산정 로직과 같이 바꿔야 한다)
+export const CARE_LEVELS = [
+  { level: 1, name: '경도', range: '평가 0–7점', rate: 20000 },
+  { level: 2, name: '중등도', range: '평가 8–15점', rate: 25000 },
+  { level: 3, name: '중증', range: '평가 16점 이상', rate: 30000 },
+] as const
+
 export const COGNITION_OPTIONS = [
   { value: 0, label: '일상적인 의사소통 가능' },
   { value: 2, label: '일부 도움 필요' },

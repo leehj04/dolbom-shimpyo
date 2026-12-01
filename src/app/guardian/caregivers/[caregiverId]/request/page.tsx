@@ -4,6 +4,7 @@ import { Suspense, use, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { calcAge } from '@/lib/date'
+import LevelGuide from '@/components/LevelGuide'
 
 const NEEDS_OPTIONS = ['말벗·정서 지원', '식사 보조', '복약 확인', '산책 동행', '배회 관찰']
 const DURATIONS = [2, 3, 4]
@@ -176,6 +177,7 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
       <p className="mt-1 text-sm text-neutral-500">
         {elder?.name} 어르신 · {current?.level}단계 · 시간당 {current?.hourly_rate.toLocaleString()}원
       </p>
+      <LevelGuide className="mt-1" />
 
       <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
         {DATE_OPTIONS.map((d) => {

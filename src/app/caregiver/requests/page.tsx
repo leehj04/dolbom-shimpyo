@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import LevelGuide from '@/components/LevelGuide'
 
 type CareRequest = {
   id: string
@@ -81,6 +82,7 @@ export default function CaregiverRequestsPage() {
     <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
       <p className="text-xs tracking-wide text-neutral-400">요청 확인</p>
       <h1 className="mt-1 text-xl font-semibold">나에게 온 돌봄 요청</h1>
+      <LevelGuide className="mt-2" />
 
       {loading ? (
         <p className="mt-8 text-sm text-neutral-400">불러오는 중…</p>

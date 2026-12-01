@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { calcAge } from '@/lib/date'
+import LevelGuide from '@/components/LevelGuide'
 
 type Elder = {
   id: string
@@ -118,6 +119,7 @@ function CaregiverListInner() {
           {current.level}단계 돌봄이 가능한 요양보호사만 보여드려요.
         </p>
       )}
+      <LevelGuide showPrice className="mt-2" />
 
       {loading ? (
         <p className="mt-8 text-sm text-neutral-400">불러오는 중…</p>

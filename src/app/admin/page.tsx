@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import LevelGuide from '@/components/LevelGuide'
 
 type Row = {
   profile_id: string
@@ -79,6 +80,7 @@ export default function AdminPage() {
       <p className="mt-2 text-sm text-neutral-500">
         자격·교육 이수를 확인한 뒤 승인하세요. 승인할 때 맡을 수 있는 최대 돌봄 단계를 함께 정합니다.
       </p>
+      <LevelGuide className="mt-2" />
 
       {loading ? (
         <p className="mt-8 text-sm text-neutral-400">불러오는 중…</p>
@@ -119,6 +121,9 @@ export default function AdminPage() {
                     ))}
                   </select>
                 </div>
+                <p className="mt-1 text-[11px] text-neutral-400">
+                  이 단계까지의 어르신을 맡을 수 있어요 (예: 2단계 → 1·2단계 어르신)
+                </p>
 
                 <div className="mt-3 flex gap-2">
                   {r.status !== 'approved' && (
