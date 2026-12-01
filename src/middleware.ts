@@ -42,6 +42,11 @@ export async function middleware(request: NextRequest) {
       .eq('id', user.id)
       .single()
 
+    // 프로필을 읽지 못하면 /guardian ↔ /caregiver 를 오가는 무한 리다이렉트가 되므로 로그인 화면으로 보낸다.
+    if (!profile?.role) {
+      return NextResponse.redirect(new URL('/login', request.url))
+    }
+
     const home = profile?.role === 'admin' ? '/admin' : profile?.role === 'caregiver' ? '/caregiver' : '/guardian'
     if (path.startsWith('/guardian') && profile?.role !== 'guardian') {
       return NextResponse.redirect(new URL(home, request.url))
