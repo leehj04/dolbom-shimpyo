@@ -14,6 +14,10 @@ export default function GuardianSignup() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (!form.region) {
+      setError('거주하는 구를 선택해주세요.')
+      return
+    }
     setLoading(true)
     setError(null)
 
@@ -67,22 +71,24 @@ export default function GuardianSignup() {
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
           />
         </Field>
-        <Field label="거주 지역" hint="서울 전역에서만 서비스를 제공해요">
-          <select
-            required
-            className="input"
-            value={form.region}
-            onChange={(e) => setForm({ ...form, region: e.target.value })}
-          >
-            <option value="" disabled>
-              구를 선택해주세요
-            </option>
+        <Field label="거주 지역" hint="서울 전역에서만 서비스를 제공해요. 거주하는 구를 하나 선택해주세요">
+          <div className="flex flex-wrap gap-2">
             {SEOUL_DISTRICTS.map((d) => (
-              <option key={d} value={d}>
+              <button
+                key={d}
+                type="button"
+                aria-pressed={form.region === d}
+                onClick={() => setForm({ ...form, region: d })}
+                className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                  form.region === d
+                    ? 'border-neutral-900 bg-neutral-900 text-white'
+                    : 'border-neutral-200 bg-white text-neutral-600'
+                }`}
+              >
                 {d}
-              </option>
+              </button>
             ))}
-          </select>
+          </div>
         </Field>
         <Field label="이메일">
           <input
