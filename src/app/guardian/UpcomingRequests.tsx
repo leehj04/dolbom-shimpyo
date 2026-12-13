@@ -25,6 +25,7 @@ export default function UpcomingRequests() {
   const [reqs, setReqs] = useState<Req[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [actingId, setActingId] = useState<string | null>(null)
+  const [confirmingId, setConfirmingId] = useState<string | null>(null)
 
   async function load() {
     const { data, error: e } = await supabase
@@ -44,7 +45,7 @@ export default function UpcomingRequests() {
   }, [])
 
   async function cancel(id: string) {
-    if (!window.confirm('이 돌봄 신청을 취소할까요?')) return
+    setConfirmingId(null)
     setActingId(id)
     setError(null)
     const { error: e } = await supabase.rpc('cancel_request', { p_request_id: id })
@@ -79,15 +80,34 @@ export default function UpcomingRequests() {
                 {r.caregiver?.name ? `${r.caregiver.name} 요양보호사 · ` : ''}
                 {r.total_price.toLocaleString()}원
               </p>
-              {canCancel && (
-                <button
-                  onClick={() => cancel(r.id)}
-                  disabled={actingId === r.id}
-                  className="mt-3 w-full rounded-xl border border-neutral-200 py-3 text-sm font-semibold text-neutral-700 disabled:opacity-50"
-                >
-                  신청 취소
-                </button>
-              )}
+              {canCancel &&
+                (confirmingId === r.id ? (
+                  <div className="mt-3 rounded-xl bg-red-50 p-4">
+                    <p className="text-base font-semibold text-red-800">이 돌봄 신청을 취소할까요?</p>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <button
+                        onClick={() => setConfirmingId(null)}
+                        className="rounded-xl border-2 border-neutral-300 bg-white py-3 text-base font-semibold text-neutral-700"
+                      >
+                        아니요
+                      </button>
+                      <button
+                        onClick={() => cancel(r.id)}
+                        disabled={actingId === r.id}
+                        className="rounded-xl bg-red-600 py-3 text-base font-semibold text-white disabled:opacity-50"
+                      >
+                        {actingId === r.id ? '취소 중…' : '네, 취소할게요'}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setConfirmingId(r.id)}
+                    className="mt-3 w-full rounded-xl border-2 border-neutral-300 py-3 text-base font-semibold text-neutral-700"
+                  >
+                    신청 취소
+                  </button>
+                ))}
             </div>
           )
         })}
