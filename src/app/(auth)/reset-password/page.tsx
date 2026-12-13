@@ -15,7 +15,19 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => setReady(!!data.user))
+    async function init() {
+      // 메일 링크의 해시(#access_token=...&refresh_token=...)로 온 경우 세션을 직접 만든다.
+      const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+      const access_token = params.get('access_token')
+      const refresh_token = params.get('refresh_token')
+      if (access_token && refresh_token) {
+        await supabase.auth.setSession({ access_token, refresh_token })
+        window.history.replaceState(null, '', window.location.pathname)
+      }
+      const { data } = await supabase.auth.getUser()
+      setReady(!!data.user)
+    }
+    init()
   }, [supabase])
 
   async function handleSubmit(e: React.FormEvent) {
