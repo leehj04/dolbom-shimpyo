@@ -84,7 +84,7 @@ export default function UpcomingRequests() {
                 (confirmingId === r.id ? (
                   <div className="mt-3 rounded-xl bg-red-50 p-4">
                     <p className="text-base font-semibold text-red-800">이 돌봄 신청을 취소할까요?</p>
-                    <div className="mt-3 grid grid-cols-2 gap-2">
+                    <div className="mt-3 flex flex-col-reverse gap-2">
                       <button
                         onClick={() => setConfirmingId(null)}
                         className="rounded-xl border-2 border-neutral-300 bg-white py-3 text-base font-semibold text-neutral-700"

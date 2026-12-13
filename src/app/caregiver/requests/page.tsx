@@ -137,7 +137,7 @@ export default function CaregiverRequestsPage() {
                         ? '이 요청을 거절할까요?'
                         : '돌봄을 마치셨나요? 완료하면 돌봄 프로필 카드를 더 볼 수 없어요.'}
                     </p>
-                    <div className="mt-3 grid grid-cols-2 gap-2">
+                    <div className="mt-3 flex flex-col-reverse gap-2">
                       <button
                         onClick={() => setConfirming(null)}
                         className="rounded-xl border-2 border-neutral-300 bg-white py-3 text-base font-semibold text-neutral-700"
