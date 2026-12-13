@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { calcAge } from '@/lib/date'
 import LevelGuide from '@/components/LevelGuide'
+import { kstToIso } from '@/lib/datetime'
 
 const NEEDS_OPTIONS = ['말벗·정서 지원', '식사 보조', '복약 확인', '산책 동행', '배회 관찰']
 const DURATIONS = [2, 3, 4]
@@ -106,6 +107,8 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
   }
 
   function isHourBookable(h: number) {
+    // 이미 지난 시간은 신청할 수 없다
+    if (new Date(kstToIso(selectedDate, h)).getTime() <= Date.now()) return false
     // 선택한 시간부터 duration 시간만큼 모두 가용해야 한다
     for (let i = 0; i < duration; i++) {
       if (!availableHours.includes(h + i)) return false
@@ -130,7 +133,7 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
       return
     }
 
-    const startAt = new Date(`${selectedDate}T${String(startHour).padStart(2, '0')}:00:00`)
+    const startAt = new Date(kstToIso(selectedDate, startHour))
 
     const { error: insertError } = await supabase.from('care_requests').insert({
       elder_id: elder.id,

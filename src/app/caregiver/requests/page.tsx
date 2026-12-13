@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import LevelGuide from '@/components/LevelGuide'
+import { formatKstDate, formatTimeRange } from '@/lib/datetime'
 
 type CareRequest = {
   id: string
@@ -110,8 +111,8 @@ export default function CaregiverRequestsPage() {
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-neutral-600">
-                  {start.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })}{' '}
-                  {start.getHours()}:00–{start.getHours() + req.duration_hours}:00 · {req.duration_hours}시간
+                  {formatKstDate(start)}{' '}
+                  {formatTimeRange(req.start_at, req.duration_hours)} · {req.duration_hours}시간
                 </p>
                 <p className="mt-1 font-mono text-sm">{req.total_price.toLocaleString()}원</p>
 

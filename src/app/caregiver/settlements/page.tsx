@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { formatKstDate } from '@/lib/datetime'
 
 type Done = {
   id: string
@@ -73,7 +74,7 @@ export default async function SettlementsPage() {
                   <div>
                     <p>{v.elder_snapshot?.name ?? '어르신'}</p>
                     <p className="text-xs text-neutral-500">
-                      {d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })} · {v.duration_hours}시간
+                      {formatKstDate(d)} · {v.duration_hours}시간
                     </p>
                   </div>
                   <span className="font-mono">{v.total_price.toLocaleString()}원</span>

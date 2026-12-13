@@ -2,6 +2,7 @@ import Link from 'next/link'
 import LogoutButton from '@/components/LogoutButton'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { formatKstDate, formatTimeRange } from '@/lib/datetime'
 
 export default async function CaregiverHome() {
   const supabase = await createClient()
@@ -62,8 +63,8 @@ export default async function CaregiverHome() {
                 >
                   <p className="text-sm font-semibold">{snap?.name ?? '어르신'}</p>
                   <p className="mt-0.5 text-xs text-neutral-600">
-                    {d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })}{' '}
-                    {d.getHours()}:00–{d.getHours() + u.duration_hours}:00
+                    {formatKstDate(d, { month: 'long', day: 'numeric', weekday: 'short' })}{' '}
+                    {formatTimeRange(u.start_at, u.duration_hours)}
                   </p>
                   <p className="mt-1 text-xs text-emerald-800">돌봄 프로필 카드 보기</p>
                 </Link>

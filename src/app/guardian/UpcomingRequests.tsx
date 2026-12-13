@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { formatKstDate, formatTimeRange } from '@/lib/datetime'
 
 type Req = {
   id: string
@@ -71,8 +72,8 @@ export default function UpcomingRequests() {
                 <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${st.cls}`}>{st.text}</span>
               </div>
               <p className="mt-1 text-sm text-neutral-600">
-                {start.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' })}{' '}
-                {start.getHours()}:00–{start.getHours() + r.duration_hours}:00
+                {formatKstDate(start, { month: 'long', day: 'numeric', weekday: 'short' })}{' '}
+                {formatTimeRange(r.start_at, r.duration_hours)}
               </p>
               <p className="mt-0.5 text-xs text-neutral-500">
                 {r.caregiver?.name ? `${r.caregiver.name} 요양보호사 · ` : ''}

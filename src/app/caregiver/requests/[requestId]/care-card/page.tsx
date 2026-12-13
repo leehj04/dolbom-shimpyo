@@ -3,6 +3,7 @@
 import { use, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import { formatKstDateTime } from '@/lib/datetime'
 
 type CareCard = {
   preferred_address: string | null
@@ -118,8 +119,8 @@ export default function CaregiverCareCardPage({ params }: { params: Promise<{ re
       <h1 className="mt-1 text-xl font-semibold">{elderName} 어르신</h1>
       {accessWindow && (
         <p className="mt-1 text-xs text-neutral-500">
-          열람 가능 시간: {new Date(accessWindow.from).toLocaleString('ko-KR')} ~{' '}
-          {new Date(accessWindow.to).toLocaleString('ko-KR')}
+          열람 가능 시간: {formatKstDateTime(accessWindow.from)} ~{' '}
+          {formatKstDateTime(accessWindow.to)}
         </p>
       )}
 

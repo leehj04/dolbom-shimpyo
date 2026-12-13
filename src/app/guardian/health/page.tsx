@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { zbiInterpretation } from '@/lib/zbi'
+import { formatKstDate, formatKstShort } from '@/lib/datetime'
 
 const REASON_LABEL: Record<string, string> = {
   self_check_zbi12: '돌봄 부담 자가점검',
@@ -70,7 +71,7 @@ export default async function HealthPage() {
                       style={{ height: `${Math.max(4, (r.total_score / 48) * 80)}px` }}
                     />
                     <span className="text-xs text-neutral-500">
-                      {d.getMonth() + 1}/{d.getDate()}
+                      {formatKstShort(d)}
                     </span>
                   </div>
                 )
@@ -117,7 +118,7 @@ export default async function HealthPage() {
                 <div>
                   <p>{REASON_LABEL[l.reason] ?? l.reason}</p>
                   <p className="text-xs text-neutral-500">
-                    {new Date(l.created_at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })}
+                    {formatKstDate(l.created_at)}
                   </p>
                 </div>
                 <span className={l.amount >= 0 ? 'text-emerald-700' : 'text-neutral-600'}>
