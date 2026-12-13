@@ -25,6 +25,7 @@ export default function CaregiverRequestsPage() {
   const [requests, setRequests] = useState<CareRequest[]>([])
   const [loading, setLoading] = useState(true)
   const [actingId, setActingId] = useState<string | null>(null)
+  const [confirming, setConfirming] = useState<{ id: string; kind: 'reject' | 'complete' } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -54,6 +55,7 @@ export default function CaregiverRequestsPage() {
   }
 
   async function respond(req: CareRequest, accept: boolean) {
+    setConfirming(null)
     setActingId(req.id)
     setError(null)
     // 상태 변경과 돌봄카드 접근권한 발급은 DB 함수가 한 번에 처리합니다.
@@ -67,7 +69,7 @@ export default function CaregiverRequestsPage() {
   }
 
   async function complete(req: CareRequest) {
-    if (!window.confirm('돌봄을 마치셨나요? 완료 처리하면 돌봄 프로필 카드 열람이 종료돼요.')) return
+    setConfirming(null)
     setActingId(req.id)
     setError(null)
     const { error: rpcError } = await supabase.rpc('complete_request', { p_request_id: req.id })
@@ -128,19 +130,42 @@ export default function CaregiverRequestsPage() {
 
                 {snap?.note && <p className="mt-2 text-xs text-neutral-600">“{snap.note}”</p>}
 
-                {req.status === 'matching' ? (
-                  <div className="mt-3 flex gap-2">
+                {confirming?.id === req.id ? (
+                  <div className="mt-3 rounded-xl bg-neutral-100 p-4">
+                    <p className="text-base font-semibold text-neutral-900">
+                      {confirming.kind === 'reject'
+                        ? '이 요청을 거절할까요?'
+                        : '돌봄을 마치셨나요? 완료하면 돌봄 프로필 카드를 더 볼 수 없어요.'}
+                    </p>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      <button
+                        onClick={() => setConfirming(null)}
+                        className="rounded-xl border-2 border-neutral-300 bg-white py-3 text-base font-semibold text-neutral-700"
+                      >
+                        아니요
+                      </button>
+                      <button
+                        onClick={() => (confirming.kind === 'reject' ? respond(req, false) : complete(req))}
+                        disabled={actingId === req.id}
+                        className="rounded-xl bg-neutral-900 py-3 text-base font-semibold text-white disabled:opacity-50"
+                      >
+                        {confirming.kind === 'reject' ? '네, 거절할게요' : '네, 완료했어요'}
+                      </button>
+                    </div>
+                  </div>
+                ) : req.status === 'matching' ? (
+                  <div className="mt-3 grid grid-cols-2 gap-2">
                     <button
                       onClick={() => respond(req, true)}
                       disabled={actingId === req.id}
-                      className="flex-1 rounded-xl bg-neutral-900 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                      className="rounded-xl bg-neutral-900 py-3.5 text-lg font-semibold text-white disabled:opacity-50"
                     >
                       수락
                     </button>
                     <button
-                      onClick={() => respond(req, false)}
+                      onClick={() => setConfirming({ id: req.id, kind: 'reject' })}
                       disabled={actingId === req.id}
-                      className="flex-1 rounded-xl border border-neutral-200 py-2.5 text-sm text-neutral-600 disabled:opacity-50"
+                      className="rounded-xl border-2 border-neutral-300 py-3.5 text-lg font-semibold text-neutral-700 disabled:opacity-50"
                     >
                       거절
                     </button>
@@ -149,15 +174,15 @@ export default function CaregiverRequestsPage() {
                   <div className="mt-3 flex flex-col gap-2">
                     <Link
                       href={`/caregiver/requests/${req.id}/care-card`}
-                      className="block rounded-xl bg-neutral-900 py-2.5 text-center text-sm font-semibold text-white"
+                      className="block rounded-xl bg-neutral-900 py-3.5 text-center text-lg font-semibold text-white"
                     >
                       돌봄 프로필 카드 보기
                     </Link>
                     {start.getTime() <= Date.now() && (
                       <button
-                        onClick={() => complete(req)}
+                        onClick={() => setConfirming({ id: req.id, kind: 'complete' })}
                         disabled={actingId === req.id}
-                        className="rounded-xl border border-neutral-200 py-2.5 text-sm text-neutral-600 disabled:opacity-50"
+                        className="rounded-xl border-2 border-neutral-300 py-3.5 text-lg font-semibold text-neutral-700 disabled:opacity-50"
                       >
                         돌봄 완료
                       </button>
