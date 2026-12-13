@@ -79,7 +79,7 @@ export default function GuardianSignup() {
                 type="button"
                 aria-pressed={form.region === d}
                 onClick={() => setForm({ ...form, region: d })}
-                className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                className={`rounded-full border-2 px-4 py-2.5 text-sm transition ${
                   form.region === d
                     ? 'border-neutral-900 bg-neutral-900 text-white'
                     : 'border-neutral-200 bg-white text-neutral-600'

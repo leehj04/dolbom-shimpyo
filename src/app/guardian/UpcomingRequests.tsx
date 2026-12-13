@@ -82,7 +82,7 @@ export default function UpcomingRequests() {
                 <button
                   onClick={() => cancel(r.id)}
                   disabled={actingId === r.id}
-                  className="mt-3 w-full rounded-xl border border-neutral-200 py-2 text-xs text-neutral-600 disabled:opacity-50"
+                  className="mt-3 w-full rounded-xl border border-neutral-200 py-3 text-sm font-semibold text-neutral-700 disabled:opacity-50"
                 >
                   신청 취소
                 </button>

@@ -101,7 +101,7 @@ export default function CaregiverSignup() {
                 key={d}
                 type="button"
                 onClick={() => toggleArea(d)}
-                className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                className={`rounded-full border-2 px-4 py-2.5 text-sm transition ${
                   form.serviceAreas.includes(d)
                     ? 'border-neutral-900 bg-neutral-900 text-white'
                     : 'border-neutral-200 bg-white text-neutral-600'

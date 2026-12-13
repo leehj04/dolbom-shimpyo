@@ -186,7 +186,7 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
             <button
               key={d}
               onClick={() => setSelectedDate(d)}
-              className={`shrink-0 rounded-full border px-3 py-1.5 text-xs transition ${
+              className={`shrink-0 rounded-full border-2 px-4 py-2.5 text-sm transition ${
                 selectedDate === d
                   ? 'border-neutral-900 bg-neutral-900 text-white'
                   : 'border-neutral-200 bg-white text-neutral-600'
@@ -252,7 +252,7 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
             <button
               key={n}
               onClick={() => toggleNeed(n)}
-              className={`rounded-full border px-3 py-1.5 text-xs transition ${
+              className={`rounded-full border-2 px-4 py-2.5 text-sm transition ${
                 needs.includes(n)
                   ? 'border-neutral-900 bg-neutral-900 text-white'
                   : 'border-neutral-200 bg-white text-neutral-600'

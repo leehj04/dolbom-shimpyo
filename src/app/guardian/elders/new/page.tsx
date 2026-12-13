@@ -270,7 +270,7 @@ export default function NewElderPage() {
                 type="button"
                 key={item.key}
                 onClick={() => toggleBpsd(item.key)}
-                className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                className={`rounded-full border-2 px-4 py-2.5 text-sm transition ${
                   bpsdSelected.includes(item.key)
                     ? 'border-neutral-900 bg-neutral-900 text-white'
                     : 'border-neutral-200 bg-white text-neutral-600'
@@ -334,7 +334,7 @@ function ChipGroup({
           type="button"
           key={opt.value}
           onClick={() => onChange(opt.value)}
-          className={`rounded-full border px-3 py-1.5 text-xs transition ${
+          className={`rounded-full border-2 px-4 py-2.5 text-sm transition ${
             value === opt.value
               ? 'border-neutral-900 bg-neutral-900 text-white'
               : 'border-neutral-200 bg-white text-neutral-600'
@@ -366,7 +366,7 @@ function SegGroup({
           key={opt.value}
           onClick={() => onChange(opt.value)}
           className={`flex-1 rounded-lg border px-2 text-center transition ${
-            compact ? 'py-1.5 text-xs' : 'py-2.5 text-xs'
+            compact ? 'py-2.5 text-sm' : 'py-3 text-sm'
           } ${
             value === opt.value
               ? 'border-neutral-900 bg-neutral-900 text-white'
