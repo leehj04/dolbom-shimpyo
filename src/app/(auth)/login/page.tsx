@@ -31,7 +31,11 @@ function LoginPageInner() {
 
     const { data, error: signInError } = await supabase.auth.signInWithPassword({ email, password })
     if (signInError || !data.user) {
-      setError('이메일 또는 비밀번호가 올바르지 않습니다.')
+      setError(
+        signInError?.message?.toLowerCase().includes('not confirmed')
+          ? '이메일 인증이 아직 끝나지 않았어요. 받은 메일의 인증 버튼을 눌러 주세요.'
+          : '이메일 또는 비밀번호가 올바르지 않습니다.',
+      )
       setLoading(false)
       return
     }

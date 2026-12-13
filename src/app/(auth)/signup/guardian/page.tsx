@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { signUpErrorMessage } from '@/lib/authErrors'
 import { SEOUL_DISTRICTS } from '@/lib/seoulDistricts'
 
 export default function GuardianSignup() {
@@ -34,7 +35,7 @@ export default function GuardianSignup() {
       },
     })
     if (signUpError || !data.user) {
-      setError(signUpError?.message ?? '가입에 실패했습니다.')
+      setError(signUpErrorMessage(signUpError?.message))
       setLoading(false)
       return
     }
