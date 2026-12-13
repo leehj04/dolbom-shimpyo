@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import LogoutButton from '@/components/LogoutButton'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 
@@ -32,7 +33,8 @@ export default async function CaregiverHome() {
     .limit(3)
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
+    <main className="relative mx-auto min-h-screen max-w-sm px-6 py-10">
+      <LogoutButton />
       <p className="text-xs tracking-wide text-neutral-400">요양보호사 홈</p>
       <h1 className="mt-1 text-xl font-semibold">{profile?.name ?? ''} 님, 안녕하세요</h1>
       <p className="mt-1 text-sm text-neutral-400">
