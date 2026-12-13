@@ -107,26 +107,26 @@ function CaregiverListInner() {
   const current = elder?.elder_assessments?.find((a) => a.is_current) ?? elder?.elder_assessments?.[0]
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">요양보호사 찾기</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">요양보호사 찾기</p>
       <h1 className="mt-1 text-xl font-semibold">
         {elder ? `${elder.name} 어르신을` : '어르신을'}
         <br />
         돌봐주실 분을 찾아보세요
       </h1>
       {current && (
-        <p className="mt-2 text-sm text-neutral-500">
+        <p className="mt-2 text-sm text-neutral-600">
           {current.level}단계 돌봄이 가능한 요양보호사만 보여드려요.
         </p>
       )}
       <LevelGuide showPrice className="mt-2" />
 
       {loading ? (
-        <p className="mt-8 text-sm text-neutral-400">불러오는 중…</p>
+        <p className="mt-8 text-sm text-neutral-500">불러오는 중…</p>
       ) : error ? (
         <p className="mt-8 text-sm text-red-600">{error}</p>
       ) : caregivers.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-500">
+        <p className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-600">
           아직 조건에 맞는 요양보호사가 없어요.
           <br />
           곧 더 많은 분들이 등록될 예정이에요.
@@ -141,23 +141,23 @@ function CaregiverListInner() {
                 href={`/guardian/caregivers/${c.profile_id}/request?elderId=${elderId}`}
                 className="flex gap-3 rounded-2xl border border-neutral-200 bg-white p-4"
               >
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-lg font-semibold text-neutral-400">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-lg font-semibold text-neutral-500">
                   {c.profiles?.name?.[0] ?? '?'}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold">{c.profiles?.name ?? '이름 미상'}</span>
                     {c.dementia_cert && (
-                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
                         치매전문교육 이수
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs text-neutral-500">
+                  <p className="mt-0.5 text-xs text-neutral-600">
                     {age !== null ? `${age}세 · ` : ''}
                     경력 {c.career_years ?? 0}년 · {c.service_areas?.join(', ') || '활동 지역 미입력'}
                   </p>
-                  <p className="mt-1 text-xs text-neutral-400">
+                  <p className="mt-1 text-xs text-neutral-500">
                     최대 {c.max_care_level}단계까지 돌봄 가능
                   </p>
                 </div>

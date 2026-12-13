@@ -142,22 +142,22 @@ export default function NewElderPage() {
 
   if (step === 'assessing') {
     return (
-      <main className="mx-auto flex min-h-screen max-w-sm flex-col items-center justify-center px-6 text-center">
+      <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
         <div className="mb-4 h-8 w-8 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-900" />
         <h1 className="text-lg font-semibold">
           돌봄 난이도를
           <br />
           산정하고 있습니다
         </h1>
-        <p className="mt-3 text-sm text-neutral-500">{assessMsg}</p>
+        <p className="mt-3 text-sm text-neutral-600">{assessMsg}</p>
       </main>
     )
   }
 
   if (step === 'result' && result) {
     return (
-      <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-        <p className="text-xs tracking-wide text-neutral-400">등록 완료 · 단가 확정</p>
+      <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+        <p className="text-xs tracking-wide text-neutral-500">등록 완료 · 단가 확정</p>
         <div className="mt-2 inline-flex items-baseline gap-2 rounded-full bg-rose-50 px-4 py-1.5 text-sm font-semibold text-rose-700">
           <span className="text-lg">{result.level}단계</span>
           <span>{result.levelName}</span>
@@ -187,7 +187,7 @@ export default function NewElderPage() {
         >
           {saving ? '저장 중…' : '등록 완료'}
         </button>
-        <p className="mt-3 text-center text-xs text-neutral-400">
+        <p className="mt-3 text-center text-xs text-neutral-500">
           상태가 달라지면 언제든 다시 산정할 수 있고, 6개월마다 재평가를 안내합니다.
         </p>
       </main>
@@ -195,14 +195,14 @@ export default function NewElderPage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">가입 1 / 3</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">가입 1 / 3</p>
       <h1 className="mt-1 text-xl font-semibold">
         어르신은 지금
         <br />
         어떤 상태이신가요?
       </h1>
-      <p className="mt-2 text-sm text-neutral-500">
+      <p className="mt-2 text-sm text-neutral-600">
         한 번만 등록하면 돌봄 난이도와 시간당 단가가 자동으로 정해집니다.
       </p>
 
@@ -303,7 +303,7 @@ export default function NewElderPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-sm text-neutral-500">{label}</span>
+      <span className="text-sm text-neutral-600">{label}</span>
       {children}
     </div>
   )
@@ -312,7 +312,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function Row({ label, value, bold }: { label: string; value: string; bold?: boolean }) {
   return (
     <div className="flex items-center justify-between py-1 text-sm">
-      <span className="text-neutral-500">{label}</span>
+      <span className="text-neutral-600">{label}</span>
       <span className={bold ? 'font-mono text-base font-semibold' : 'font-mono'}>{value}</span>
     </div>
   )
@@ -366,7 +366,7 @@ function SegGroup({
           key={opt.value}
           onClick={() => onChange(opt.value)}
           className={`flex-1 rounded-lg border px-2 text-center transition ${
-            compact ? 'py-1.5 text-[11px]' : 'py-2.5 text-xs'
+            compact ? 'py-1.5 text-xs' : 'py-2.5 text-xs'
           } ${
             value === opt.value
               ? 'border-neutral-900 bg-neutral-900 text-white'

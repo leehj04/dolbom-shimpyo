@@ -46,8 +46,8 @@ function LoginPageInner() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6">
-      <p className="text-xs tracking-wide text-neutral-400">돌봄쉼표</p>
+    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
+      <p className="text-xs tracking-wide text-neutral-500">돌봄쉼표</p>
       <h1 className="mt-1 text-xl font-semibold">로그인</h1>
 
       {justSignedUp && (
@@ -88,13 +88,13 @@ function LoginPageInner() {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-neutral-400">
+      <p className="mt-6 text-center text-sm text-neutral-500">
         <Link href="/forgot-password" className="text-neutral-900 underline">
           비밀번호를 잊으셨나요?
         </Link>
       </p>
 
-      <p className="mt-3 text-center text-sm text-neutral-400">
+      <p className="mt-3 text-center text-sm text-neutral-500">
         계정이 없으신가요?{' '}
         <Link href="/signup" className="text-neutral-900 underline">
           가입하기

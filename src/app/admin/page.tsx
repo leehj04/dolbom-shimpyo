@@ -17,7 +17,7 @@ type Row = {
 const STATUS: Record<Row['status'], { text: string; cls: string }> = {
   pending: { text: '승인 대기', cls: 'bg-amber-50 text-amber-700' },
   approved: { text: '승인됨', cls: 'bg-emerald-50 text-emerald-700' },
-  suspended: { text: '정지', cls: 'bg-neutral-100 text-neutral-500' },
+  suspended: { text: '정지', cls: 'bg-neutral-100 text-neutral-600' },
 }
 
 export default function AdminPage() {
@@ -69,23 +69,23 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
       <div className="flex items-center justify-between">
-        <p className="text-xs tracking-wide text-neutral-400">관리자</p>
-        <button onClick={logout} className="text-xs text-neutral-400 underline">
+        <p className="text-xs tracking-wide text-neutral-500">관리자</p>
+        <button onClick={logout} className="text-xs text-neutral-500 underline">
           로그아웃
         </button>
       </div>
       <h1 className="mt-1 text-xl font-semibold">요양보호사 승인</h1>
-      <p className="mt-2 text-sm text-neutral-500">
+      <p className="mt-2 text-sm text-neutral-600">
         자격·교육 이수를 확인한 뒤 승인하세요. 승인할 때 맡을 수 있는 최대 돌봄 단계를 함께 정합니다.
       </p>
       <LevelGuide className="mt-2" />
 
       {loading ? (
-        <p className="mt-8 text-sm text-neutral-400">불러오는 중…</p>
+        <p className="mt-8 text-sm text-neutral-500">불러오는 중…</p>
       ) : rows.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-500">
+        <p className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-600">
           아직 가입한 요양보호사가 없어요.
         </p>
       ) : (
@@ -98,14 +98,14 @@ export default function AdminPage() {
                   <span className="font-semibold">{r.profiles?.name ?? '이름 미상'}</span>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${st.cls}`}>{st.text}</span>
                 </div>
-                <p className="mt-1 text-xs text-neutral-500">
+                <p className="mt-1 text-xs text-neutral-600">
                   {r.profiles?.phone ?? '연락처 없음'} · 경력 {r.career_years ?? 0}년 · 치매전문교육{' '}
                   {r.dementia_cert ? '이수' : '미이수'}
                 </p>
-                <p className="mt-0.5 text-xs text-neutral-400">{r.service_areas?.join(', ') || '활동 지역 미입력'}</p>
+                <p className="mt-0.5 text-xs text-neutral-500">{r.service_areas?.join(', ') || '활동 지역 미입력'}</p>
 
                 <div className="mt-3 flex items-center gap-2">
-                  <label className="text-xs text-neutral-500" htmlFor={`lv-${r.profile_id}`}>
+                  <label className="text-xs text-neutral-600" htmlFor={`lv-${r.profile_id}`}>
                     최대 돌봄 단계
                   </label>
                   <select
@@ -121,7 +121,7 @@ export default function AdminPage() {
                     ))}
                   </select>
                 </div>
-                <p className="mt-1 text-[11px] text-neutral-400">
+                <p className="mt-1 text-xs text-neutral-500">
                   이 단계까지의 어르신을 맡을 수 있어요 (예: 2단계 → 1·2단계 어르신)
                 </p>
 

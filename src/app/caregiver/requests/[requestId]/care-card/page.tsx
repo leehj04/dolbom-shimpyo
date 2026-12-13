@@ -95,17 +95,17 @@ export default function CaregiverCareCardPage({ params }: { params: Promise<{ re
 
   if (loading) {
     return (
-      <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-        <p className="text-sm text-neutral-400">불러오는 중…</p>
+      <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+        <p className="text-sm text-neutral-500">불러오는 중…</p>
       </main>
     )
   }
 
   if (error) {
     return (
-      <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
+      <main className="mx-auto min-h-screen max-w-md px-6 py-10">
         <p className="text-sm text-red-600">{error}</p>
-        <Link href="/caregiver/requests" className="mt-4 block text-sm text-neutral-500 underline">
+        <Link href="/caregiver/requests" className="mt-4 block text-sm text-neutral-600 underline">
           돌아가기
         </Link>
       </main>
@@ -113,18 +113,18 @@ export default function CaregiverCareCardPage({ params }: { params: Promise<{ re
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">돌봄 프로필 카드</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">돌봄 프로필 카드</p>
       <h1 className="mt-1 text-xl font-semibold">{elderName} 어르신</h1>
       {accessWindow && (
-        <p className="mt-1 text-xs text-neutral-400">
+        <p className="mt-1 text-xs text-neutral-500">
           열람 가능 시간: {new Date(accessWindow.from).toLocaleString('ko-KR')} ~{' '}
           {new Date(accessWindow.to).toLocaleString('ko-KR')}
         </p>
       )}
 
       {!card ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-500">
+        <p className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-600">
           아직 보호자가 작성한 돌봄 프로필 카드가 없거나, 지금은 열람 가능한 시간이 아니에요.
         </p>
       ) : (
@@ -142,7 +142,7 @@ export default function CaregiverCareCardPage({ params }: { params: Promise<{ re
         </div>
       )}
 
-      <Link href="/caregiver/requests" className="mt-8 block text-center text-sm text-neutral-500 underline">
+      <Link href="/caregiver/requests" className="mt-8 block text-center text-sm text-neutral-600 underline">
         돌아가기
       </Link>
     </main>
@@ -153,7 +153,7 @@ function CardItem({ label, value, highlight }: { label: string; value: string | 
   if (!value) return null
   return (
     <div className={`rounded-xl border p-3 ${highlight ? 'border-rose-200 bg-rose-50' : 'border-neutral-200 bg-white'}`}>
-      <p className="text-xs text-neutral-400">{label}</p>
+      <p className="text-xs text-neutral-500">{label}</p>
       <p className={`mt-1 text-sm ${highlight ? 'font-semibold text-rose-700' : 'text-neutral-700'}`}>{value}</p>
     </div>
   )

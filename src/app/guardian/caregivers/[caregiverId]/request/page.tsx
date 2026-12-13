@@ -10,9 +10,9 @@ const NEEDS_OPTIONS = ['말벗·정서 지원', '식사 보조', '복약 확인'
 const DURATIONS = [2, 3, 4]
 
 function todayPlus(days: number) {
-  const d = new Date()
-  d.setDate(d.getDate() + days)
-  return d.toISOString().slice(0, 10)
+  // 한국 시간 기준 날짜 (UTC 기준이면 새벽에 어제 날짜가 나옴)
+  const d = new Date(Date.now() + days * 24 * 60 * 60 * 1000)
+  return d.toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })
 }
 const DATE_OPTIONS = Array.from({ length: 7 }, (_, i) => todayPlus(i))
 const HOURS = Array.from({ length: 12 }, (_, i) => 8 + i)
@@ -164,17 +164,17 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
 
   if (loading) {
     return (
-      <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-        <p className="text-sm text-neutral-400">불러오는 중…</p>
+      <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+        <p className="text-sm text-neutral-500">불러오는 중…</p>
       </main>
     )
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">돌봄 신청</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">돌봄 신청</p>
       <h1 className="mt-1 text-xl font-semibold">{caregiver?.profiles?.name ?? '요양보호사'}님께 신청</h1>
-      <p className="mt-1 text-sm text-neutral-500">
+      <p className="mt-1 text-sm text-neutral-600">
         {elder?.name} 어르신 · {current?.level}단계 · 시간당 {current?.hourly_rate.toLocaleString()}원
       </p>
       <LevelGuide className="mt-1" />
@@ -218,11 +218,11 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
       </div>
 
       {availableHours.length === 0 ? (
-        <p className="mt-5 rounded-xl bg-neutral-50 p-4 text-center text-sm text-neutral-400">
+        <p className="mt-5 rounded-xl bg-neutral-50 p-4 text-center text-sm text-neutral-500">
           이 날짜엔 등록된 가용 시간이 없어요. 다른 날짜를 선택해주세요.
         </p>
       ) : (
-        <div className="mt-5 grid grid-cols-6 gap-1.5">
+        <div className="mt-5 grid grid-cols-4 gap-2">
           {HOURS.map((h) => {
             const bookable = isHourBookable(h)
             return (
@@ -230,15 +230,15 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
                 key={h}
                 disabled={!bookable}
                 onClick={() => setStartHour(h)}
-                className={`rounded-md border py-2 text-center font-mono text-[11px] transition ${
+                className={`rounded-xl border-2 py-3 text-center text-base font-semibold transition ${
                   !bookable
-                    ? 'cursor-not-allowed border-neutral-100 bg-neutral-50 text-neutral-300'
+                    ? 'cursor-not-allowed border-neutral-100 bg-neutral-50 text-neutral-500'
                     : startHour === h
                       ? 'border-neutral-900 bg-neutral-900 text-white'
                       : 'border-neutral-200 bg-white text-neutral-600'
                 }`}
               >
-                {h}
+                {h}시
               </button>
             )
           })}
@@ -246,7 +246,7 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
       )}
 
       <div className="mt-6">
-        <p className="mb-2 text-sm text-neutral-500">필요한 지원</p>
+        <p className="mb-2 text-sm text-neutral-600">필요한 지원</p>
         <div className="flex flex-wrap gap-2">
           {NEEDS_OPTIONS.map((n) => (
             <button
@@ -265,7 +265,7 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
       </div>
 
       <div className="mt-4">
-        <p className="mb-2 text-sm text-neutral-500">전달하고 싶은 메모 (선택)</p>
+        <p className="mb-2 text-sm text-neutral-600">전달하고 싶은 메모 (선택)</p>
         <textarea
           className="input w-full"
           rows={3}
@@ -277,7 +277,7 @@ function NewCareRequestInner({ caregiverId }: { caregiverId: string }) {
 
       <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-4">
         <div className="flex items-center justify-between text-sm">
-          <span className="text-neutral-500">예상 금액</span>
+          <span className="text-neutral-600">예상 금액</span>
           <span className="font-mono text-base font-semibold">{totalPrice.toLocaleString()}원</span>
         </div>
       </div>

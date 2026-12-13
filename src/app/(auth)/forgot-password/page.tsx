@@ -41,10 +41,10 @@ function Inner() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6">
-      <p className="text-xs tracking-wide text-neutral-400">돌봄쉼표</p>
+    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
+      <p className="text-xs tracking-wide text-neutral-500">돌봄쉼표</p>
       <h1 className="mt-1 text-xl font-semibold">비밀번호 찾기</h1>
-      <p className="mt-2 text-sm text-neutral-500">
+      <p className="mt-2 text-sm text-neutral-600">
         가입할 때 사용한 이메일을 입력하면 비밀번호를 새로 설정할 수 있는 링크를 보내드려요.
         로그인 아이디는 가입한 이메일 주소예요.
       </p>
@@ -79,7 +79,7 @@ function Inner() {
         </form>
       )}
 
-      <p className="mt-6 text-center text-sm text-neutral-400">
+      <p className="mt-6 text-center text-sm text-neutral-500">
         <Link href="/login" className="text-neutral-900 underline">
           로그인으로 돌아가기
         </Link>

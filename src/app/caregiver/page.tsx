@@ -33,11 +33,11 @@ export default async function CaregiverHome() {
     .limit(3)
 
   return (
-    <main className="relative mx-auto min-h-screen max-w-sm px-6 py-10">
+    <main className="relative mx-auto min-h-screen max-w-md px-6 py-10">
       <LogoutButton />
-      <p className="text-xs tracking-wide text-neutral-400">요양보호사 홈</p>
+      <p className="text-xs tracking-wide text-neutral-500">요양보호사 홈</p>
       <h1 className="mt-1 text-xl font-semibold">{profile?.name ?? ''} 님, 안녕하세요</h1>
-      <p className="mt-1 text-sm text-neutral-400">
+      <p className="mt-1 text-sm text-neutral-500">
         경력 {caregiver?.career_years ?? 0}년 · 치매전문교육 {caregiver?.dementia_cert ? '이수' : '미이수'}
       </p>
 
@@ -80,7 +80,7 @@ export default async function CaregiverHome() {
         >
           <div>
             <p className="text-sm font-semibold">돌봄 요청 확인</p>
-            <p className="mt-0.5 text-xs text-neutral-400">열어 둔 시간에 맞는 요청이 도착합니다</p>
+            <p className="mt-0.5 text-xs text-neutral-500">열어 둔 시간에 맞는 요청이 도착합니다</p>
           </div>
           {!!pendingCount && (
             <span className="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-semibold text-white">
@@ -94,12 +94,12 @@ export default async function CaregiverHome() {
           className="rounded-2xl border border-neutral-200 bg-white p-4"
         >
           <p className="text-sm font-semibold">가용 시간 등록</p>
-          <p className="mt-0.5 text-xs text-neutral-400">돌봄 요청을 받을 시간대를 열어두세요</p>
+          <p className="mt-0.5 text-xs text-neutral-500">돌봄 요청을 받을 시간대를 열어두세요</p>
         </Link>
 
         <Link href="/caregiver/settlements" className="rounded-2xl border border-neutral-200 bg-white p-4">
           <p className="text-sm font-semibold">정산 내역</p>
-          <p className="mt-0.5 text-xs text-neutral-400">완료한 돌봄과 정산 예정 금액</p>
+          <p className="mt-0.5 text-xs text-neutral-500">완료한 돌봄과 정산 예정 금액</p>
         </Link>
       </div>
 

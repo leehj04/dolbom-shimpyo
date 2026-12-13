@@ -8,9 +8,9 @@ import { createClient } from '@/lib/supabase/client'
 const HOURS = Array.from({ length: 12 }, (_, i) => 8 + i) // 08~19
 
 function todayPlus(days: number) {
-  const d = new Date()
-  d.setDate(d.getDate() + days)
-  return d.toISOString().slice(0, 10)
+  // 한국 시간 기준 날짜 (UTC 기준이면 새벽에 어제 날짜가 나옴)
+  const d = new Date(Date.now() + days * 24 * 60 * 60 * 1000)
+  return d.toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })
 }
 
 const DATE_OPTIONS = Array.from({ length: 7 }, (_, i) => todayPlus(i))
@@ -24,6 +24,7 @@ export default function AvailabilityPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [saved, setSaved] = useState(false)
 
   useEffect(() => {
     load()
@@ -53,6 +54,7 @@ export default function AvailabilityPage() {
   }
 
   function toggle(hour: number) {
+    setSaved(false)
     setSavedSlots((prev) =>
       isSelected(hour)
         ? prev.filter((s) => !(s.date === selectedDate && s.hour === hour))
@@ -63,6 +65,7 @@ export default function AvailabilityPage() {
   async function handleSave() {
     setSaving(true)
     setError(null)
+    setSaved(false)
     const {
       data: { user },
     } = await supabase.auth.getUser()
@@ -94,17 +97,18 @@ export default function AvailabilityPage() {
     }
 
     setSaving(false)
+    setSaved(true)
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">가용 시간 등록</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">가용 시간 등록</p>
       <h1 className="mt-1 text-xl font-semibold">
         언제 돌봄 요청을
         <br />
         받으실 수 있나요?
       </h1>
-      <p className="mt-2 text-sm text-neutral-500">
+      <p className="mt-2 text-sm text-neutral-600">
         열어 둔 시간에만 요청이 도착합니다. 날짜를 고르고 가능한 시간을 눌러주세요.
       </p>
 
@@ -128,26 +132,31 @@ export default function AvailabilityPage() {
       </div>
 
       {loading ? (
-        <p className="mt-8 text-sm text-neutral-400">불러오는 중…</p>
+        <p className="mt-8 text-sm text-neutral-500">불러오는 중…</p>
       ) : (
         <>
-          <div className="mt-5 grid grid-cols-6 gap-1.5">
+          <div className="mt-5 grid grid-cols-4 gap-2">
             {HOURS.map((h) => (
               <button
                 key={h}
                 onClick={() => toggle(h)}
-                className={`rounded-md border py-2 text-center font-mono text-[11px] transition ${
+                className={`rounded-xl border-2 py-3 text-center text-base font-semibold transition ${
                   isSelected(h)
                     ? 'border-neutral-900 bg-neutral-900 text-white'
-                    : 'border-neutral-200 bg-white text-neutral-500'
+                    : 'border-neutral-200 bg-white text-neutral-600'
                 }`}
               >
-                {h}
+                {h}시
               </button>
             ))}
           </div>
 
           {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+          {saved && (
+            <p className="mt-3 rounded-xl bg-green-50 p-3 text-center text-base font-semibold text-green-800">
+              저장되었어요 ✓
+            </p>
+          )}
 
           <button
             onClick={handleSave}

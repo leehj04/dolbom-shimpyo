@@ -34,22 +34,22 @@ export default async function SettlementsPage() {
   const waiting = Math.max(0, totalEarned - settled)
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">정산 내역</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">정산 내역</p>
       <h1 className="mt-1 text-xl font-semibold">완료한 돌봄과 정산</h1>
 
       <section className="mt-6 rounded-2xl border border-neutral-200 bg-white p-5">
         <div className="flex items-baseline justify-between">
-          <p className="text-xs text-neutral-400">정산 예정 금액</p>
+          <p className="text-xs text-neutral-500">정산 예정 금액</p>
           <p className="text-2xl font-semibold">{waiting.toLocaleString()}원</p>
         </div>
-        <div className="mt-3 flex justify-between border-t border-neutral-100 pt-3 text-xs text-neutral-500">
+        <div className="mt-3 flex justify-between border-t border-neutral-100 pt-3 text-xs text-neutral-600">
           <span>
             완료 {visits.length}건 · {totalHours}시간
           </span>
           <span>정산 완료 {settled.toLocaleString()}원</span>
         </div>
-        <p className="mt-3 text-xs text-neutral-400">
+        <p className="mt-3 text-xs text-neutral-500">
           플랫폼은 수수료를 받지 않아요. 보호자가 결제한 금액이 전액 정산됩니다.
         </p>
       </section>
@@ -61,7 +61,7 @@ export default async function SettlementsPage() {
       <section className="mt-6">
         <p className="text-sm font-semibold text-neutral-700">완료한 돌봄</p>
         {visits.length === 0 ? (
-          <p className="mt-3 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-500">
+          <p className="mt-3 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-600">
             아직 완료한 돌봄이 없어요.
           </p>
         ) : (
@@ -72,7 +72,7 @@ export default async function SettlementsPage() {
                 <div key={v.id} className="flex items-center justify-between px-4 py-3 text-sm">
                   <div>
                     <p>{v.elder_snapshot?.name ?? '어르신'}</p>
-                    <p className="text-[11px] text-neutral-400">
+                    <p className="text-xs text-neutral-500">
                       {d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })} · {v.duration_hours}시간
                     </p>
                   </div>
@@ -84,7 +84,7 @@ export default async function SettlementsPage() {
         )}
       </section>
 
-      <Link href="/caregiver" className="mt-8 block text-center text-sm text-neutral-400 underline">
+      <Link href="/caregiver" className="mt-8 block text-center text-sm text-neutral-500 underline">
         홈으로
       </Link>
     </main>

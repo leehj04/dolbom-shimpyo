@@ -70,10 +70,10 @@ export default function CaregiverSignup() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">요양보호사 가입</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">요양보호사 가입</p>
       <h1 className="mt-1 text-xl font-semibold">기본 정보를 알려주세요</h1>
-      <p className="mt-2 text-sm text-neutral-500">
+      <p className="mt-2 text-sm text-neutral-600">
         가입 후 시범사업 참여 승인이 필요합니다. 승인 전에는 요청을 받을 수 없어요.
       </p>
 
@@ -174,8 +174,8 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5 text-sm">
-      <span className="text-neutral-500">{label}</span>
-      {hint && <span className="-mt-1 text-xs text-neutral-400">{hint}</span>}
+      <span className="text-neutral-600">{label}</span>
+      {hint && <span className="-mt-1 text-xs text-neutral-500">{hint}</span>}
       {children}
     </label>
   )

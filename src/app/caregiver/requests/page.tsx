@@ -79,15 +79,15 @@ export default function CaregiverRequestsPage() {
   const others = requests.filter((r) => r.status !== 'matching')
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">요청 확인</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">요청 확인</p>
       <h1 className="mt-1 text-xl font-semibold">나에게 온 돌봄 요청</h1>
       <LevelGuide className="mt-2" />
 
       {loading ? (
-        <p className="mt-8 text-sm text-neutral-400">불러오는 중…</p>
+        <p className="mt-8 text-sm text-neutral-500">불러오는 중…</p>
       ) : requests.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-500">
+        <p className="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-600">
           아직 도착한 요청이 없어요.
           <br />
           가용 시간을 등록해두면 보호자가 찾아올 수 있어요.
@@ -118,14 +118,14 @@ export default function CaregiverRequestsPage() {
                 {req.needs?.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {req.needs.map((n) => (
-                      <span key={n} className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-600">
+                      <span key={n} className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">
                         {n}
                       </span>
                     ))}
                   </div>
                 )}
 
-                {snap?.note && <p className="mt-2 text-xs text-neutral-500">“{snap.note}”</p>}
+                {snap?.note && <p className="mt-2 text-xs text-neutral-600">“{snap.note}”</p>}
 
                 {req.status === 'matching' ? (
                   <div className="mt-3 flex gap-2">
@@ -165,7 +165,7 @@ export default function CaregiverRequestsPage() {
                 ) : req.status === 'completed' ? (
                   <p className="mt-3 text-xs text-emerald-700">돌봄 완료</p>
                 ) : (
-                  <p className="mt-3 text-xs text-neutral-400">
+                  <p className="mt-3 text-xs text-neutral-500">
                     {req.status === 'cancelled' ? '거절/취소됨' : '진행 중'}
                   </p>
                 )}

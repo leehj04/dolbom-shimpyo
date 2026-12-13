@@ -21,9 +21,9 @@ export default async function GuardianHome() {
     .order('created_at', { ascending: false })
 
   return (
-    <main className="relative mx-auto min-h-screen max-w-sm px-6 py-10">
+    <main className="relative mx-auto min-h-screen max-w-md px-6 py-10">
       <LogoutButton />
-      <p className="text-xs tracking-wide text-neutral-400">보호자 홈</p>
+      <p className="text-xs tracking-wide text-neutral-500">보호자 홈</p>
       <h1 className="mt-1 text-xl font-semibold">{profile?.name ?? ''} 님, 안녕하세요</h1>
 
       <UpcomingRequests />
@@ -31,7 +31,7 @@ export default async function GuardianHome() {
       <div className="mt-6">
         <div className="mb-3 flex items-center justify-between">
           <p className="text-sm font-semibold text-neutral-700">등록된 어르신</p>
-          <Link href="/guardian/elders/new" className="text-xs text-neutral-500 underline">
+          <Link href="/guardian/elders/new" className="text-xs text-neutral-600 underline">
             + 새로 등록
           </Link>
         </div>
@@ -39,7 +39,7 @@ export default async function GuardianHome() {
         {!elders || elders.length === 0 ? (
           <Link
             href="/guardian/elders/new"
-            className="block rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-500"
+            className="block rounded-2xl border border-dashed border-neutral-300 bg-white p-5 text-center text-sm text-neutral-600"
           >
             아직 등록된 어르신이 없어요.
             <br />
@@ -60,7 +60,7 @@ export default async function GuardianHome() {
                     )}
                   </div>
                   {current && (
-                    <p className="mt-1 text-xs text-neutral-400">
+                    <p className="mt-1 text-xs text-neutral-500">
                       시간당 {current.hourly_rate.toLocaleString()}원
                     </p>
                   )}
@@ -90,7 +90,7 @@ export default async function GuardianHome() {
         >
           <div>
             <p className="text-sm font-semibold">돌봄 부담 점검</p>
-            <p className="mt-0.5 text-xs text-neutral-400">한 달에 한 번, 12문항 · 완료하면 10포인트</p>
+            <p className="mt-0.5 text-xs text-neutral-500">한 달에 한 번, 12문항 · 완료하면 10포인트</p>
           </div>
         </Link>
         <Link
@@ -99,7 +99,7 @@ export default async function GuardianHome() {
         >
           <div>
             <p className="text-sm font-semibold">내 건강 · 포인트</p>
-            <p className="mt-0.5 text-xs text-neutral-400">부담 점수 변화와 적립 내역</p>
+            <p className="mt-0.5 text-xs text-neutral-500">부담 점수 변화와 적립 내역</p>
           </div>
           <span className="text-sm font-semibold">{(gp?.points ?? 0).toLocaleString()}점</span>
         </Link>
@@ -109,7 +109,7 @@ export default async function GuardianHome() {
         >
           <div>
             <p className="text-sm font-semibold">자가돌봄 교육</p>
-            <p className="mt-0.5 text-xs text-neutral-400">준비 중이에요</p>
+            <p className="mt-0.5 text-xs text-neutral-500">준비 중이에요</p>
           </div>
         </Link>
       </div>

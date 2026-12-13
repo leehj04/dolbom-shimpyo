@@ -51,8 +51,8 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6">
-      <p className="text-xs tracking-wide text-neutral-400">돌봄쉼표</p>
+    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
+      <p className="text-xs tracking-wide text-neutral-500">돌봄쉼표</p>
       <h1 className="mt-1 text-xl font-semibold">새 비밀번호 설정</h1>
 
       {ready === false ? (

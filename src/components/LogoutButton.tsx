@@ -14,7 +14,7 @@ export default function LogoutButton() {
     <button
       type="button"
       onClick={logout}
-      className="absolute right-6 top-10 text-xs text-neutral-400 underline"
+      className="absolute right-6 top-10 text-xs text-neutral-500 underline"
     >
       로그아웃
     </button>

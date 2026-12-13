@@ -38,8 +38,8 @@ export default async function HealthPage() {
   const first = history[0]
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">내 건강</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">내 건강</p>
       <h1 className="mt-1 text-xl font-semibold">
         돌봄 부담,
         <br />
@@ -49,7 +49,7 @@ export default async function HealthPage() {
       <section className="mt-6 rounded-2xl border border-neutral-200 bg-white p-5">
         <div className="flex items-start justify-between">
           <div>
-            <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-600">
+            <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">
               ZBI-12 · 0–48점
             </span>
             <p className="mt-2 text-sm font-semibold">돌봄 부담 정도</p>
@@ -64,12 +64,12 @@ export default async function HealthPage() {
                 const d = new Date(r.submitted_at)
                 return (
                   <div key={r.id} className="flex flex-1 flex-col items-center justify-end gap-1">
-                    <span className="text-[11px] text-neutral-500">{r.total_score}</span>
+                    <span className="text-xs text-neutral-600">{r.total_score}</span>
                     <div
                       className="w-full rounded-t bg-neutral-800"
                       style={{ height: `${Math.max(4, (r.total_score / 48) * 80)}px` }}
                     />
-                    <span className="text-[10px] text-neutral-400">
+                    <span className="text-xs text-neutral-500">
                       {d.getMonth() + 1}/{d.getDate()}
                     </span>
                   </div>
@@ -80,7 +80,7 @@ export default async function HealthPage() {
               <p className="mt-4 text-sm text-neutral-600">{zbiInterpretation(latest.total_score).title}</p>
             )}
             {history.length > 1 && first && latest && (
-              <p className="mt-1 text-xs text-neutral-400">
+              <p className="mt-1 text-xs text-neutral-500">
                 첫 점검({first.total_score}점) 대비{' '}
                 {latest.total_score === first.total_score
                   ? '변화 없음'
@@ -91,7 +91,7 @@ export default async function HealthPage() {
             )}
           </>
         ) : (
-          <p className="mt-4 text-sm text-neutral-500">아직 점검 기록이 없어요. 첫 점검을 해보세요.</p>
+          <p className="mt-4 text-sm text-neutral-600">아직 점검 기록이 없어요. 첫 점검을 해보세요.</p>
         )}
 
         <Link
@@ -107,7 +107,7 @@ export default async function HealthPage() {
           <p className="text-sm font-semibold text-neutral-700">내 포인트</p>
           <p className="text-lg font-semibold">{(gp?.points ?? 0).toLocaleString()}점</p>
         </div>
-        <p className="mt-1 text-xs text-neutral-400">
+        <p className="mt-1 text-xs text-neutral-500">
           포인트는 돌봄 이용이 아니라 나를 돌보는 활동(자가점검·교육 등)에만 적립돼요.
         </p>
         {ledger && ledger.length > 0 ? (
@@ -116,11 +116,11 @@ export default async function HealthPage() {
               <div key={l.id} className="flex items-center justify-between px-4 py-3 text-sm">
                 <div>
                   <p>{REASON_LABEL[l.reason] ?? l.reason}</p>
-                  <p className="text-[11px] text-neutral-400">
+                  <p className="text-xs text-neutral-500">
                     {new Date(l.created_at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })}
                   </p>
                 </div>
-                <span className={l.amount >= 0 ? 'text-emerald-700' : 'text-neutral-500'}>
+                <span className={l.amount >= 0 ? 'text-emerald-700' : 'text-neutral-600'}>
                   {l.amount >= 0 ? '+' : ''}
                   {l.amount}
                 </span>
@@ -128,13 +128,13 @@ export default async function HealthPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-3 rounded-2xl border border-dashed border-neutral-300 bg-white p-4 text-center text-xs text-neutral-400">
+          <p className="mt-3 rounded-2xl border border-dashed border-neutral-300 bg-white p-4 text-center text-xs text-neutral-500">
             아직 적립 내역이 없어요.
           </p>
         )}
       </section>
 
-      <Link href="/guardian" className="mt-8 block text-center text-sm text-neutral-400 underline">
+      <Link href="/guardian" className="mt-8 block text-center text-sm text-neutral-500 underline">
         홈으로
       </Link>
     </main>

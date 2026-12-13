@@ -91,17 +91,17 @@ export default function CareCardPage({ params }: { params: Promise<{ elderId: st
 
   if (loading) {
     return (
-      <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-        <p className="text-sm text-neutral-400">불러오는 중…</p>
+      <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+        <p className="text-sm text-neutral-500">불러오는 중…</p>
       </main>
     )
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">돌봄 프로필 카드</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">돌봄 프로필 카드</p>
       <h1 className="mt-1 text-xl font-semibold">{elderName} 어르신</h1>
-      <p className="mt-1 text-sm text-neutral-500">
+      <p className="mt-1 text-sm text-neutral-600">
         여기 적은 내용은 매칭이 확정된 요양보호사에게 방문 시간 동안만 공개돼요.
       </p>
 
@@ -242,7 +242,7 @@ function Field({
     <div>
       <p className="mb-2 text-sm font-medium text-neutral-700">{label}</p>
       {children}
-      <p className="mt-1 text-xs text-neutral-400">{placeholder}</p>
+      <p className="mt-1 text-xs text-neutral-500">{placeholder}</p>
     </div>
   )
 }

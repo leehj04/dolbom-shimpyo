@@ -50,8 +50,8 @@ export default function GuardianSignup() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
-      <p className="text-xs tracking-wide text-neutral-400">보호자 가입</p>
+    <main className="mx-auto min-h-screen max-w-md px-6 py-10">
+      <p className="text-xs tracking-wide text-neutral-500">보호자 가입</p>
       <h1 className="mt-1 text-xl font-semibold">기본 정보를 알려주세요</h1>
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
@@ -134,8 +134,8 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5 text-sm">
-      <span className="text-neutral-500">{label}</span>
-      {hint && <span className="-mt-1 text-xs text-neutral-400">{hint}</span>}
+      <span className="text-neutral-600">{label}</span>
+      {hint && <span className="-mt-1 text-xs text-neutral-500">{hint}</span>}
       {children}
     </label>
   )
