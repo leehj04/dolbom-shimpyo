@@ -17,6 +17,7 @@ function LoginPageInner() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const justSignedUp = searchParams.get('justSignedUp') === '1'
+  const justReset = searchParams.get('reset') === '1'
   const supabase = createClient()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -55,6 +56,12 @@ function LoginPageInner() {
         </p>
       )}
 
+      {justReset && (
+        <p className="mt-4 rounded-xl bg-green-50 p-3 text-sm text-green-800">
+          비밀번호가 변경됐어요. 새 비밀번호로 로그인해주세요.
+        </p>
+      )}
+
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
         <input
           required
@@ -82,6 +89,12 @@ function LoginPageInner() {
       </form>
 
       <p className="mt-6 text-center text-sm text-neutral-400">
+        <Link href="/forgot-password" className="text-neutral-900 underline">
+          비밀번호를 잊으셨나요?
+        </Link>
+      </p>
+
+      <p className="mt-3 text-center text-sm text-neutral-400">
         계정이 없으신가요?{' '}
         <Link href="/signup" className="text-neutral-900 underline">
           가입하기
