@@ -94,6 +94,15 @@ export default async function GuardianHome() {
           </div>
         </Link>
         <Link
+          href="/guardian/history"
+          className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-4"
+        >
+          <div>
+            <p className="text-sm font-semibold">완료한 돌봄</p>
+            <p className="mt-0.5 text-xs text-neutral-500">이용한 돌봄 기록 보기</p>
+          </div>
+        </Link>
+        <Link
           href="/guardian/health"
           className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-4"
         >
