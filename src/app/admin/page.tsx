@@ -1,6 +1,5 @@
 'use client'
 
-import LogoutButton from '@/components/LogoutButton'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import LevelGuide from '@/components/LevelGuide'
@@ -70,8 +69,7 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="relative mx-auto min-h-screen max-w-sm px-6 py-10">
-      <LogoutButton />
+    <main className="mx-auto min-h-screen max-w-sm px-6 py-10">
       <div className="flex items-center justify-between">
         <p className="text-xs tracking-wide text-neutral-400">관리자</p>
         <button onClick={logout} className="text-xs text-neutral-400 underline">
